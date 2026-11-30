@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fortin Birthday | Convite 06/12 às 12h</title>
+<meta name="description" content="Você está convidado para o Fortin Birthday: 06 de dezembro, às 12h. Música, piscina e festa.">
+<meta name="theme-color" content="#5B9BD5">
+<meta property="og:title" content="Fortin Birthday | 06/12 às 12h">
+<meta property="og:description" content="Venha comemorar esse dia comigo! Música, piscina e festa.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Paleta do convite */
+    --blue: #5B9BD5;
+    --cream: #F2EBD9;
+    --green: #4A9B6A;
+    --paper: #FAF8F4;
+
+    /* Tons derivados (apenas para legibilidade do texto) */
+    --ink: #16324a;          /* azul bem escuro, texto principal */
+    --muted: #4b6376;        /* texto secundário */
+    --green-ink: #2d6e49;    /* verde escuro para texto sobre fundo claro */
+    --line: rgba(22, 50, 74, .12);
+
+    --radius: 20px;
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Faixa de céu no topo, que se dissolve no fundo do papel */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 620px;
+    z-index: -2;
+    background: linear-gradient(180deg, var(--blue) 0%, rgba(91, 155, 213, .55) 45%, rgba(250, 248, 244, 0) 100%);
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  /* ---------- Notas musicais flutuando ---------- */
+  .notes {
+    position: fixed; inset: 0; z-index: -1;
+    pointer-events: none; overflow: hidden;
+  }
+  .note {
+    position: absolute; bottom: -60px; opacity: 0;
+    animation: float-up linear infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes float-up {
+    0%   { transform: translate3d(0, 0, 0) rotate(-12deg); opacity: 0; }
+    10%  { opacity: .5; }
+    50%  { transform: translate3d(var(--drift), -55vh, 0) rotate(14deg); }
+    90%  { opacity: .4; }
+    100% { transform: translate3d(calc(var(--drift) * -1), -115vh, 0) rotate(-10deg); opacity: 0; }
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap {
+    width: 100%; max-width: 520px; margin: 0 auto;
+    padding: max(20px, env(safe-area-inset-top)) 18px max(44px, env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Player (header) ---------- */
+  .player {
+    background: var(--cream);
+    border-radius: 26px;
+    padding: 14px 14px 22px;
+    box-shadow: 0 30px 60px -28px rgba(22, 50, 74, .55), 0 2px 0 rgba(255, 255, 255, .6) inset;
+    animation: player-in .9s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  @keyframes player-in {
+    from { opacity: 0; transform: translateY(24px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .player-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2px 6px 12px; font-size: .82rem; color: var(--muted);
+  }
+  .player-top b { color: var(--ink); font-weight: 600; }
+  .live { display: inline-flex; align-items: center; gap: 8px; }
+  .live i {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 0 0 rgba(74, 155, 106, .7);
+    animation: ping 1.8s ease-out infinite;
+  }
+  @keyframes ping {
+    70%  { box-shadow: 0 0 0 9px rgba(74, 155, 106, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 155, 106, 0); }
+  }
+
+  .cover {
+    border-radius: 14px; overflow: hidden; aspect-ratio: 1 / 1;
+    background: #cfe3f3;
+    box-shadow: 0 22px 46px -20px rgba(22, 50, 74, .7);
+  }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .track {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    padding: 18px 6px 6px;
+  }
+  .track h1 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(2.8rem, 14vw, 4.2rem);
+    line-height: .92; letter-spacing: .01em; color: var(--ink);
+  }
+  .track p { color: var(--muted); font-size: .98rem; margin-top: 6px; }
+  .track p strong { color: var(--green-ink); font-weight: 600; }
+
+  /* Equalizer */
+  .eq { display: flex; align-items: flex-end; gap: 4px; height: 36px; flex-shrink: 0; padding-bottom: 6px; }
+  .eq span {
+    width: 5px; height: 100%; border-radius: 3px;
+    background: linear-gradient(180deg, var(--green), var(--blue));
+    transform-origin: bottom; animation: eq 1s ease-in-out infinite;
+  }
+  .eq span:nth-child(1) { animation-duration: .9s;  animation-delay: -.2s; }
+  .eq span:nth-child(2) { animation-duration: 1.2s; animation-delay: -.7s; }
+  .eq span:nth-child(3) { animation-duration: .8s;  animation-delay: -.4s; }
+  .eq span:nth-child(4) { animation-duration: 1.1s; animation-delay: -.1s; }
+  .eq span:nth-child(5) { animation-duration: .95s; animation-delay: -.6s; }
+  @keyframes eq { 0%, 100% { transform: scaleY(.2); } 50% { transform: scaleY(1); } }
+  .player.paused .eq span { animation-play-state: paused; }
+
+  /* Progresso */
+  .progress { padding: 16px 6px 0; }
+  .bar { position: relative; height: 5px; border-radius: 5px; background: rgba(22, 50, 74, .16); }
+  .bar-fill {
+    position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: 5px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+  }
+  .bar-fill::after {
+    content: ""; position: absolute; right: -6px; top: 50%;
+    width: 13px; height: 13px; border-radius: 50%; background: var(--ink);
+    transform: translateY(-50%);
+  }
+  .times {
+    display: flex; justify-content: space-between; margin-top: 8px;
+    font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .controls { display: flex; align-items: center; justify-content: center; gap: 22px; padding-top: 12px; }
+  .ctrl {
+    background: none; border: 0; color: var(--muted); cursor: pointer;
+    width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+    transition: color .2s, transform .2s, background .2s;
+  }
+  .ctrl:hover { color: var(--ink); background: rgba(22, 50, 74, .06); }
+  .ctrl:active { transform: scale(.92); }
+  .ctrl svg { width: 24px; height: 24px; fill: currentColor; }
+  .ctrl.heart.on { color: #d9486f; }
+  .ctrl.heart.on svg { animation: pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+
+  .play {
+    width: 66px; height: 66px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--green); color: #fff; display: grid; place-items: center;
+    transition: transform .2s, background .2s;
+    box-shadow: 0 12px 26px -10px rgba(45, 110, 73, .8);
+  }
+  .play:hover { transform: scale(1.06); background: #3f8a5c; }
+  .play:active { transform: scale(.94); }
+  .play svg { width: 28px; height: 28px; fill: currentColor; }
+  .play .i-play { display: none; margin-left: 3px; }
+  .player.paused .play .i-pause { display: none; }
+  .player.paused .play .i-play { display: block; }
+
+  .hint { text-align: center; font-size: .86rem; color: var(--muted); margin-top: 6px; }
+
+  /* Countdown */
+  .countdown {
+    margin: 16px auto 0; width: fit-content;
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 18px; border-radius: 999px;
+    background: var(--paper); border: 1px solid var(--line);
+    font-weight: 500; font-size: .95rem;
+  }
+  .countdown strong {
+    color: var(--green-ink); font-family: var(--font-display); font-weight: 400;
+    font-size: 1.6rem; letter-spacing: .03em; line-height: 1;
+  }
+
+  /* ---------- Botões ---------- */
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 16px 20px; border: 0; border-radius: 999px; cursor: pointer;
+    font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; line-height: 1.2;
+    text-decoration: none; color: #fff; background: var(--green);
+    transition: transform .2s, background .2s, box-shadow .2s;
+    box-shadow: 0 14px 28px -14px rgba(45, 110, 73, .9);
+  }
+  .btn:hover { background: #3f8a5c; transform: translateY(-2px); }
+  .btn:active { transform: scale(.98); }
+  .btn:disabled { opacity: .8; cursor: progress; }
+  .btn svg { width: 22px; height: 22px; fill: currentColor; flex-shrink: 0; }
+  .btn.loading svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn.ghost {
+    background: transparent; color: var(--ink); box-shadow: none;
+    border: 2px solid var(--ink);
+  }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+  .player .btn { margin-top: 18px; }
+
+  /* ---------- Seções ---------- */
+  main { display: grid; gap: 36px; margin-top: 40px; }
+
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--font-display); font-weight: 400;
+    font-size: 2.2rem; letter-spacing: .03em; line-height: 1; color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .section-title .dot {
+    width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+    background: var(--cream); font-size: 1.1rem;
+  }
+
+  /* Mensagem */
+  .lyrics {
+    position: relative; padding: 28px 22px; border-radius: var(--radius);
+    background: var(--blue); color: #0e2538; overflow: hidden;
+  }
+  .lyrics::after {
+    content: "♫"; position: absolute; right: -8px; bottom: -34px;
+    font-size: 8rem; line-height: 1; color: rgba(255, 255, 255, .28);
+    transform: rotate(-12deg);
+  }
+  .lyrics p {
+    position: relative; z-index: 1;
+    font-size: clamp(1.35rem, 6vw, 1.7rem); font-weight: 700; line-height: 1.28; letter-spacing: -.01em;
+  }
+
+  /* Localização */
+  .place { border-radius: var(--radius); background: var(--cream); padding: 20px; }
+  .place-head { display: flex; gap: 14px; align-items: center; }
+  .pin {
+    width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center;
+    background: var(--blue); color: #0e2538;
+  }
+  .pin svg { width: 26px; height: 26px; fill: currentColor; }
+  .place h3 { font-size: 1.15rem; font-weight: 600; }
+  .place small { color: var(--muted); font-size: .92rem; line-height: 1.4; display: block; }
+  .place .btn { margin-top: 18px; }
+  .map-status { min-height: 1.4em; margin-top: 12px; text-align: center; font-size: .88rem; color: var(--muted); }
+  .map-status a { color: var(--green-ink); font-weight: 600; }
+
+  /* O que levar */
+  .tracklist { list-style: none; display: grid; gap: 8px; }
+  .tracklist li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px; border-radius: 16px; background: var(--cream);
+  }
+  .tracklist .ic {
+    width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px;
+    display: grid; place-items: center; font-size: 1.65rem;
+    background: var(--paper);
+  }
+  .tracklist li:nth-child(odd) .ic { box-shadow: inset 0 0 0 2px var(--blue); }
+  .tracklist li:nth-child(even) .ic { box-shadow: inset 0 0 0 2px var(--green); }
+  .tracklist b { display: block; font-weight: 600; line-height: 1.25; }
+  .tracklist .sub { display: block; font-size: .88rem; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+  .only-you {
+    margin-top: 16px; padding: 14px 16px; text-align: center;
+    border-radius: 16px; border: 2px dashed var(--green);
+    color: var(--ink); font-size: 1rem;
+  }
+  .only-you strong { color: var(--green-ink); }
+
+  /* Confirmar presença */
+  .rsvp {
+    padding: 26px 22px; border-radius: var(--radius); text-align: center;
+    background: var(--cream);
+    border: 2px solid var(--blue);
+  }
+  .rsvp p { color: var(--muted); margin-bottom: 18px; font-size: 1rem; }
+  .rsvp h3 {
+    font-family: var(--font-display); font-weight: 400; font-size: 2rem;
+    letter-spacing: .03em; line-height: 1; margin-bottom: 8px; color: var(--ink);
+  }
+
+  /* Playlist */
+  .playlist { padding: 22px; border-radius: var(--radius); background: var(--cream); text-align: center; }
+  .playlist p { color: var(--muted); margin-bottom: 18px; }
+
+  /* Álbum */
+  .album { position: relative; border-radius: var(--radius); background: var(--cream); padding: 14px; overflow: hidden; }
+  .album { text-align: center; padding: 22px; }
+  .album p { color: var(--muted); margin: 16px 0 0; }
+  .qr {
+    display: block; margin: 0 auto; width: min(240px, 70%); height: auto;
+    padding: 12px; background: #fff; border-radius: 16px;
+    image-rendering: pixelated;
+    box-shadow: 0 10px 26px -14px rgba(22, 50, 74, .5);
+  }
+
+  /* Player do Spotify */
+  .spotify { margin-top: 18px; min-height: 152px; }
+  .spotify iframe {
+    display: block; width: 100%; height: 152px; border: 0; border-radius: 14px;
+    box-shadow: 0 16px 34px -20px rgba(22, 50, 74, .6);
+  }
+
+  footer { margin-top: 46px; text-align: center; color: var(--muted); font-size: .88rem; }
+  footer .sign { font-family: var(--font-display); font-size: 1.7rem; color: var(--ink); letter-spacing: .05em; margin-bottom: 4px; }
+
+  /* Revelação das seções */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (min-width: 640px) { .wrap { padding-top: 40px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+    .note { display: none; }
+    .eq span { transform: scaleY(.6); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="notes" id="notes" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <!-- ============ PLAYER / HEADER ============ -->
+  <header class="player paused" id="player">
+    <div class="player-top">
+      <span class="live"><i></i> Tocando agora</span>
+      <span><b>Convite</b> de aniversário</span>
+    </div>
+
+    <div class="cover">
+      <img src="capa.jpg" width="900" height="900" onerror="this.style.display='none'"
+           alt="Capa do convite Fortin Birthday: praia com cidade e montanha ao fundo, guarda-sol verde com o número 17, cooler, mochila, notas musicais no mar e uma criança de chapéu de festa. Faixa com o texto Fortin Birthday, 12H, 06/12.">
+    </div>
+
+    <div class="track">
+      <div>
+        <h1>Fortin Birthday</h1>
+        <p>Domingo, <strong>06 de dezembro</strong> às <strong>12h</strong></p>
+      </div>
+      <div class="eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="bar" role="progressbar" aria-label="Progresso da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+        <div class="bar-fill" id="fill"></div>
+      </div>
+      <div class="times"><span id="elapsed">0:00</span><span id="total">--:--</span></div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl heart" id="heart" type="button" aria-label="Curtir convite" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="heartPath" d="M12.1 20.6l-1.3-1.2C5.7 14.8 2.5 11.9 2.5 8.4 2.5 5.6 4.7 3.5 7.4 3.5c1.6 0 3.1.7 4.1 1.9h1c1-1.2 2.5-1.9 4.1-1.9 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3.2 6.4-8.3 11l-1.1 1.2zM7.4 5.5C5.8 5.5 4.5 6.8 4.5 8.4c0 2.6 2.7 5 7.5 9.4 4.8-4.4 7.5-6.8 7.5-9.4 0-1.6-1.3-2.9-2.9-2.9-1.2 0-2.4.7-2.9 1.9h-3.4C9.8 6.2 8.6 5.5 7.4 5.5z"/></svg>
+      </button>
+      <button class="ctrl" type="button" id="prev" aria-label="Voltar ao início">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+      </button>
+      <button class="play" id="play" type="button" aria-label="Pausar">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <button class="ctrl" type="button" id="next" aria-label="Ir para a mensagem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg>
+      </button>
+      <button class="ctrl" type="button" id="share" aria-label="Compartilhar convite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.500 9.300 6.800 9 6 9c-1.700 0-3 1.300-3 3s1.300 3 3 3c.8 0 1.500-.3 2-.8l7.100 4.200c-.1.200-.1.400-.1.600 0 1.600 1.300 2.900 2.900 2.900s2.900-1.300 2.900-2.900-1.200-2.900-2.800-2.900z"/></svg>
+      </button>
+    </div>
+
+    <p class="hint" id="hint" hidden></p>
+
+    <div class="countdown" id="countdown" aria-live="polite">
+      <span id="cdLabel">Faltam</span> <strong id="cdNum">--</strong> <span id="cdUnit">dias</span>
+    </div>
+
+    <a class="btn rsvp-link" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.600 15.100L2 22l5-1.300A10 10 0 1012 2zm5.800 14.200c-.2.700-1.300 1.300-1.800 1.400-.5.100-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.600-4-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.500-.4.500c-.1.100-.3.300-.1.600.2.300.7 1.200 1.500 1.900 1 .9 1.900 1.200 2.200 1.300.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.500z"/></svg>
+      Confirmar presença
+    </a>
+  </header>
+
+  <!-- Player oficial do Spotify. O play verde do topo controla este player. -->
+  <div class="spotify">
+    <div id="spotifyEmbed"></div>
+  </div>
+
+  <main>
+
+    <!-- ============ MENSAGEM ============ -->
+    <section class="reveal" id="mensagem" aria-label="Mensagem">
+      <div class="lyrics">
+        <p>Venha comemorar esse dia comigo! Vai ter muita coisa boa, e será muito bom ter você presente. Espero você lá!</p>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section class="reveal" id="localizacao" aria-labelledby="t-loc">
+      <h2 class="section-title" id="t-loc"><span class="dot" aria-hidden="true">📍</span>Localização</h2>
+      <div class="place">
+        <div class="place-head">
+          <div class="pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+          </div>
+          <div>
+            <h3>Local da festa</h3>
+            <small>Festa na roça, com piscina. Toque no botão e o Google Maps traça a rota a partir de onde você está.</small>
+          </div>
+        </div>
+
+        <button class="btn" id="btnMap" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 2.3a1 1 0 00-1.1-.2l-18 7.5a1 1 0 00.1 1.9l7.2 2.3 2.3 7.2a1 1 0 001.9.1l7.5-18a1 1 0 00-.2-1z"/></svg>
+          <span id="btnMapLabel">Como chegar</span>
+        </button>
+        <p class="map-status" id="mapStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ O QUE LEVAR ============ -->
+    <section class="reveal" id="levar" aria-labelledby="t-lev">
+      <h2 class="section-title" id="t-lev"><span class="dot" aria-hidden="true">🎒</span>O que levar</h2>
+      <ul class="tracklist">
+        <li>
+          <div class="ic" aria-hidden="true">🏊</div>
+          <div><b>Toalha</b><span class="sub">Para secar depois da piscina</span></div>
+        </li>
+        <li>
+          <div class="ic" aria-hidden="true">🩳</div>
+          <div><b>Roupa para nadar</b><span class="sub">Tem piscina, então vale o mergulho</span></div>
+        </li>
+        <li>
+          <div class="ic" aria-hidden="true">🍹</div>
+          <div><b>Bebidas alcoólicas</b><span class="sub">Para seu consumo próprio</span></div>
+        </li>
+        <li>
+          <div class="ic" aria-hidden="true">👕</div>
+          <div><b>Roupas confortáveis</b><span class="sub">Vá leve para curtir o dia todo</span></div>
+        </li>
+        <li>
+          <div class="ic" aria-hidden="true">🩴</div>
+          <div><b>Chinelos</b><span class="sub">Para andar pela roça e ao redor da piscina</span></div>
+        </li>
+      </ul>
+      <p class="only-you">E, além de tudo isso, leve a sua <strong>presença</strong>.</p>
+    </section>
+
+    <!-- ============ CONFIRMAR PRESENÇA ============ -->
+    <section class="reveal" id="confirmar" aria-labelledby="t-rsvp">
+      <div class="rsvp">
+        <h3 id="t-rsvp">Vai ter você lá?</h3>
+        <p>Confirme sua presença pelo WhatsApp. Leva menos de um minuto.</p>
+        <a class="btn rsvp-link" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.600 15.100L2 22l5-1.300A10 10 0 1012 2zm5.800 14.200c-.2.700-1.300 1.300-1.800 1.400-.5.100-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.600-4-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.500-.4.500c-.1.100-.3.300-.1.600.2.300.7 1.200 1.500 1.900 1 .9 1.900 1.200 2.200 1.300.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.500z"/></svg>
+          Confirmar presença no WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ PLAYLIST ============ -->
+    <section class="reveal" id="playlist" aria-labelledby="t-pl">
+      <h2 class="section-title" id="t-pl"><span class="dot" aria-hidden="true">🎶</span>Playlist da festa</h2>
+      <div class="playlist">
+        <p>Entre na playlist e adicione as músicas que você quer ouvir na festa.</p>
+        <a class="btn ghost" href="https://open.spotify.com/playlist/5rk4YqeF6sgPDzIoHja6T9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Abrir playlist no Spotify
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ ÁLBUM ============ -->
+    <section class="reveal" id="album" aria-labelledby="t-alb">
+      <h2 class="section-title" id="t-alb"><span class="dot" aria-hidden="true">📸</span>Álbum de fotos</h2>
+      <div class="place album">
+        <img class="qr" src="qr-album.png" width="896" height="896"
+             alt="QR code do álbum de fotos da festa">
+        <p>Escaneie o QR code com a câmera de outro celular ou toque no botão para entrar no álbum.</p>
+        <a class="btn" href="https://pov.camera/qr/36FF4245-BAFB-4930-AB50-B7602E9C4CAD" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7.2 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.200L15 3H9zm3 15a5 5 0 110-10 5 5 0 010 10zm0-2a3 3 0 100-6 3 3 0 000 6z"/></svg>
+          Abrir álbum de fotos
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="sign">Fortin Birthday</div>
+    <p>06/12 às 12h. Até lá!</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Configuração ---------- */
+  var DEST = { lat: -18.9731107, lng: -46.2851201 };
+  var PARTY = { month: 11, day: 6, hour: 12 };           // dezembro = mês 11 no JS
+  var WHATSAPP = '5534997896284';                        // (34) 99789-6284
+  var RSVP_TEXT = 'Olá! Confirmo minha presença no Fortin Birthday, dia 06/12 às 12h. Meu nome é ';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Links do WhatsApp ---------- */
+  var rsvpUrl = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(RSVP_TEXT);
+  document.querySelectorAll('.rsvp-link').forEach(function (a) { a.href = rsvpUrl; });
+
+  /* ---------- Notas musicais flutuando ---------- */
+  (function buildNotes() {
+    if (reduceMotion) return;
+    var box = document.getElementById('notes');
+    var glyphs = ['♪', '♫', '♬', '♩'];
+    var colors = ['#5B9BD5', '#4A9B6A', '#16324a', '#5B9BD5'];
+    var count = window.innerWidth < 640 ? 14 : 24;
+    for (var i = 0; i < count; i++) {
+      var n = document.createElement('span');
+      n.className = 'note';
+      n.textContent = glyphs[i % glyphs.length];
+      n.style.left = Math.random() * 100 + '%';
+      n.style.fontSize = (18 + Math.random() * 30) + 'px';
+      n.style.color = colors[Math.floor(Math.random() * colors.length)];
+      n.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+      n.style.animationDuration = (14 + Math.random() * 16) + 's';
+      n.style.animationDelay = (-Math.random() * 28) + 's';
+      box.appendChild(n);
+    }
+  })();
+
+  /* ---------- Player: o play verde controla o player do Spotify ---------- */
+  var TRACK_URI = 'spotify:track:1kAF1izTwa0SgMNLSiGDpu';
+  var HINT_DEFAULT = 'Se a música não começar, toque no play do player do Spotify logo abaixo.';
+
+  var player = document.getElementById('player');
+  var playBtn = document.getElementById('play');
+  var fill = document.getElementById('fill');
+  var bar = document.getElementById('bar');
+  var elapsedEl = document.getElementById('elapsed');
+  var totalEl = document.getElementById('total');
+  var hint = document.getElementById('hint');
+
+  var mode = 'loading';          // 'loading' | 'spotify' | 'sim' (sem internet / Spotify indisponível)
+  var controller = null;
+  var sp = { paused: true, position: 0, duration: 0 };   // milissegundos
+  var simPlaying = false;
+  var SIM_TOTAL = 12 * 60;
+  var LOOP_SECONDS = 36;
+  var progress = 0;
+  var shownTotal = '--:--';
+  var hintTimer = null;
+  var last = performance.now();
+
+  function fmt(sec) {
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function setUI(isPlaying) {
+    player.classList.toggle('paused', !isPlaying);
+    playBtn.setAttribute('aria-label', isPlaying ? 'Pausar' : 'Tocar');
+  }
+
+  function showHint(text) { hint.textContent = text; hint.hidden = false; }
+  function hideHint() { clearTimeout(hintTimer); hint.hidden = true; }
+
+  function tick(now) {
+    var dt = (now - last) / 1000;
+    last = now;
+    var elapsed = 0;
+
+    if (mode === 'spotify') {
+      if (sp.duration > 0) progress = Math.min(sp.position / sp.duration, 1);
+      elapsed = sp.position / 1000;
+      var tt = sp.duration > 0 ? fmt(sp.duration / 1000) : '--:--';
+      if (tt !== shownTotal) { totalEl.textContent = tt; shownTotal = tt; }
+    } else if (mode === 'sim') {
+      if (simPlaying && !reduceMotion) {
+        progress += dt / LOOP_SECONDS;
+        if (progress >= 1) progress = 0;
+      }
+      elapsed = progress * SIM_TOTAL;
+    }
+
+    fill.style.width = (progress * 100) + '%';
+    bar.setAttribute('aria-valuenow', Math.round(progress * 100));
+    elapsedEl.textContent = fmt(elapsed);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* Carrega a API oficial de iframe do Spotify */
+  window.onSpotifyIframeApiReady = function (IFrameAPI) {
+    var holder = document.getElementById('spotifyEmbed');
+    IFrameAPI.createController(holder, { uri: TRACK_URI, width: '100%', height: 152 }, function (c) {
+      controller = c;
+      mode = 'spotify';
+      c.addListener('playback_update', function (e) {
+        var d = (e && e.data) || {};
+        sp.paused = !!d.isPaused;
+        sp.position = d.position || 0;
+        sp.duration = d.duration || 0;
+        setUI(!sp.paused);
+        if (!sp.paused) hideHint();
+      });
+    });
+  };
+  (function loadSpotifyApi() {
+    var s = document.createElement('script');
+    s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    s.async = true;
+    s.onerror = function () {
+      // Sem acesso ao Spotify: o play vira só uma animação
+      mode = 'sim';
+      totalEl.textContent = '12:00';
+      shownTotal = '12:00';
+      setUI(false);
+    };
+    document.body.appendChild(s);
+  })();
+
+  playBtn.addEventListener('click', function () {
+    if (mode === 'spotify' && controller) {
+      var wasPaused = sp.paused;
+      controller.togglePlay();
+      if (wasPaused) {
+        // Se o navegador bloquear o som, orienta a tocar no player do Spotify
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(function () { if (sp.paused) showHint(HINT_DEFAULT); }, 2500);
+      }
+    } else if (mode === 'sim') {
+      simPlaying = !simPlaying;
+      setUI(simPlaying);
+    } else {
+      showHint('Carregando a música. Toque de novo em instantes.');
+      hintTimer = setTimeout(hideHint, 3000);
+    }
+  });
+
+  document.getElementById('prev').addEventListener('click', function () {
+    if (mode === 'spotify' && controller) { controller.seek(0); } else { progress = 0; }
+  });
+  document.getElementById('next').addEventListener('click', function () {
+    document.getElementById('mensagem').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // Pausa ao sair da página (ex.: abrir o Maps ou o WhatsApp)
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && mode === 'spotify' && controller && !sp.paused) controller.pause();
+  });
+
+  var heart = document.getElementById('heart');
+  heart.addEventListener('click', function () {
+    var on = heart.classList.toggle('on');
+    heart.setAttribute('aria-pressed', on);
+    document.getElementById('heartPath').setAttribute('d', on
+      ? 'M12 21l-1.5-1.3C5.4 15.1 2 12 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.5-3.4 6.6-8.5 11.2L12 21z'
+      : 'M12.1 20.6l-1.3-1.2C5.7 14.8 2.5 11.9 2.5 8.4 2.5 5.6 4.7 3.5 7.4 3.5c1.6 0 3.1.7 4.1 1.9h1c1-1.2 2.5-1.9 4.1-1.9 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3.2 6.4-8.3 11l-1.1 1.2zM7.4 5.5C5.8 5.5 4.5 6.8 4.5 8.4c0 2.6 2.7 5 7.5 9.4 4.8-4.4 7.5-6.8 7.5-9.4 0-1.6-1.3-2.9-2.9-2.9-1.2 0-2.4.7-2.9 1.9h-3.4C9.8 6.2 8.6 5.5 7.4 5.5z');
+  });
+
+  /* Compartilhar */
+  document.getElementById('share').addEventListener('click', function () {
+    var data = {
+      title: 'Fortin Birthday',
+      text: 'Você está convidado! Fortin Birthday, 06/12 às 12h.',
+      url: location.href
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href).then(function () {
+        setStatus('Link copiado! Agora é só colar e enviar.');
+      }).catch(function () {});
+    }
+  });
+
+  /* ---------- Contagem regressiva ---------- */
+  (function countdown() {
+    var now = new Date();
+    var target = new Date(now.getFullYear(), PARTY.month, PARTY.day, PARTY.hour, 0, 0);
+    var endOfDay = new Date(now.getFullYear(), PARTY.month, PARTY.day, 23, 59, 59);
+    var label = document.getElementById('cdLabel');
+    var num = document.getElementById('cdNum');
+    var unit = document.getElementById('cdUnit');
+
+    if (now > endOfDay) {
+      label.textContent = 'A festa já rolou.';
+      num.textContent = '';
+      unit.textContent = 'Obrigado por vir!';
+      return;
+    }
+    if (now >= target) {
+      label.textContent = 'É hoje!';
+      num.textContent = '';
+      unit.textContent = 'A festa já começou.';
+      return;
+    }
+    var ms = target - now;
+    var days = Math.floor(ms / 86400000);
+    var hours = Math.floor((ms % 86400000) / 3600000);
+    if (days >= 1) {
+      label.textContent = 'Faltam';
+      num.textContent = days;
+      unit.textContent = days === 1 ? 'dia' : 'dias';
+    } else {
+      label.textContent = 'É hoje! Faltam';
+      num.textContent = Math.max(hours, 1);
+      unit.textContent = hours <= 1 ? 'hora' : 'horas';
+    }
+  })();
+
+  /* ---------- Localização / Google Maps ---------- */
+  var btn = document.getElementById('btnMap');
+  var btnLabel = document.getElementById('btnMapLabel');
+  var statusEl = document.getElementById('mapStatus');
+
+  function setStatus(html) { statusEl.innerHTML = html; }
+
+  function buildUrl(origin) {
+    var url = 'https://www.google.com/maps/dir/?api=1' +
+      '&destination=' + DEST.lat + ',' + DEST.lng +
+      '&travelmode=driving';
+    if (origin) url += '&origin=' + origin.lat + ',' + origin.lng;
+    return url;
+  }
+
+  function openMaps(origin) {
+    var url = buildUrl(origin);
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    btnLabel.textContent = 'Como chegar';
+
+    var win = window.open(url, '_blank', 'noopener');
+    if (!win) {
+      // Alguns navegadores bloqueiam pop-up depois de uma chamada assíncrona.
+      setStatus('O Maps não abriu? <a href="' + url + '" target="_blank" rel="noopener">Toque aqui para abrir a rota</a>.');
+      window.location.href = url;
+    } else {
+      setStatus(origin ? 'Rota aberta a partir da sua posição atual.' : 'Maps aberto só com o destino.');
+    }
+  }
+
+  btn.addEventListener('click', function () {
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btnLabel.textContent = 'Buscando sua posição…';
+    setStatus('');
+
+    if (!('geolocation' in navigator)) {
+      setStatus('Seu navegador não permite localização. Abrindo só o destino.');
+      openMaps(null);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      function (pos) {
+        openMaps({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+      },
+      function () {
+        // Permissão negada, tempo esgotado ou indisponível: abre só com o destino.
+        openMaps(null);
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+    );
+  });
+
+  /* ---------- Revelação ao rolar (uma vez) ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .15 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
