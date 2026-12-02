@@ -311,6 +311,56 @@
     letter-spacing: .03em; line-height: 1; margin-bottom: 8px; color: var(--ink);
   }
 
+  /* Ideias de presente */
+  .gifts { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gift {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    padding: 14px; border-radius: 16px; background: var(--cream);
+  }
+  .gift b { font-weight: 600; line-height: 1.25; font-size: 1rem; }
+  .gift .gi {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px;
+    background: var(--paper); font-size: 1.5rem; cursor: default;
+  }
+  .gift:nth-child(odd) .gi { box-shadow: inset 0 0 0 2px var(--blue); }
+  .gift:nth-child(even) .gi { box-shadow: inset 0 0 0 2px var(--green); }
+  .gift:hover .gi, .gift:active .gi { animation: wiggle .6s ease; }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-14deg) scale(1.1); }
+    45% { transform: rotate(12deg) scale(1.1); }
+    70% { transform: rotate(-6deg); }
+  }
+  .gift-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip {
+    padding: 4px 12px; border-radius: 999px; background: var(--paper);
+    border: 1.5px solid var(--green); color: var(--green-ink);
+    font-size: .88rem; font-weight: 600;
+  }
+
+  /* Entrada escalonada dos itens de lista */
+  .stagger > * {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.2, .8, .2, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .reveal.in .stagger > * { opacity: 1; transform: none; }
+
+  /* Ícone do título "pula" ao aparecer */
+  .reveal.in .section-title .dot { animation: dot-pop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes dot-pop { from { transform: scale(0) rotate(-25deg); } to { transform: none; } }
+
+  /* Botão de confirmar presença chama atenção de leve */
+  .rsvp .btn { animation: nudge 3.4s ease-in-out infinite; }
+  @keyframes nudge {
+    0%, 70%, 100% { box-shadow: 0 14px 28px -14px rgba(45, 110, 73, .9), 0 0 0 0 rgba(74, 155, 106, .5); }
+    85% { box-shadow: 0 14px 28px -14px rgba(45, 110, 73, .9), 0 0 0 14px rgba(74, 155, 106, 0); }
+  }
+
+  /* Confete */
+  .confetti { position: fixed; left: 0; top: 0; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; z-index: 30; will-change: transform, opacity; }
+
   /* Aviso rápido (toast) */
   .toast {
     position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 20;
@@ -468,7 +518,7 @@
     <!-- ============ O QUE LEVAR ============ -->
     <section class="reveal" id="levar" aria-labelledby="t-lev">
       <h2 class="section-title" id="t-lev"><span class="dot" aria-hidden="true">🎒</span>O que levar</h2>
-      <ul class="tracklist">
+      <ul class="tracklist stagger">
         <li>
           <div class="ic" aria-hidden="true">🏊</div>
           <div><b>Toalha</b><span class="sub">Para secar depois da piscina</span></div>
@@ -491,6 +541,27 @@
         </li>
       </ul>
       <p class="only-you">E, além de tudo isso, leve a sua <strong>presença</strong>.</p>
+    </section>
+
+    <!-- ============ IDEIAS DE PRESENTE ============ -->
+    <section class="reveal" id="presentes" aria-labelledby="t-gift">
+      <h2 class="section-title" id="t-gift"><span class="dot" aria-hidden="true">🎁</span>Ideias de presente</h2>
+      <ul class="gifts stagger">
+        <li class="gift"><span class="gi" aria-hidden="true">🧴</span><b>Perfumes</b></li>
+        <li class="gift"><span class="gi" aria-hidden="true">⌚</span><b>Acessórios</b></li>
+        <li class="gift gift-wide">
+          <span class="gi" aria-hidden="true">👕</span>
+          <div>
+            <b>Roupas</b>
+            <div class="chips"><span class="chip">Calça tamanho 42</span><span class="chip">Blusa tamanho G</span></div>
+          </div>
+        </li>
+        <li class="gift"><span class="gi" aria-hidden="true">📺</span><b>Itens de séries e filmes que sou fã</b></li>
+        <li class="gift"><span class="gi" aria-hidden="true">🎲</span><b>Jogos de tabuleiro</b></li>
+        <li class="gift"><span class="gi" aria-hidden="true">🎮</span><b>Jogos da Steam ou Gift Cards</b></li>
+        <li class="gift"><span class="gi" aria-hidden="true">🏋️</span><b>Itens de academia</b></li>
+      </ul>
+      <p class="only-you">Qualquer presente será muito bem-vindo! 🎁</p>
     </section>
 
     <!-- ============ CONFIRMAR PRESENÇA ============ -->
@@ -589,6 +660,8 @@
   document.querySelectorAll('.rsvp-link').forEach(function (a) {
     a.href = GROUP_URL;
     a.addEventListener('click', function () {
+      var r = a.getBoundingClientRect();
+      confetti(r.left + r.width / 2, r.top + r.height / 2);
       copyText(RSVP_TEXT, function (ok) {
         showToast(ok
           ? 'Mensagem copiada! Cole no grupo e envie.'
@@ -739,10 +812,37 @@
     if (document.hidden && mode === 'spotify' && controller && !sp.paused) controller.pause();
   });
 
+  /* Confete em volta de um ponto da tela */
+  function confetti(x, y) {
+    if (reduceMotion || !document.body.animate) return;
+    var colors = ['#5B9BD5', '#4A9B6A', '#16324a', '#9fd0f0', '#7cc79a'];
+    for (var i = 0; i < 28; i++) {
+      var el = document.createElement('i');
+      el.className = 'confetti';
+      el.style.background = colors[i % colors.length];
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      var dx = (Math.random() - .5) * 280;
+      var dy = -(80 + Math.random() * 150);
+      var rot = (Math.random() - .5) * 900;
+      var anim = el.animate([
+        { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(' + (dx * .8) + 'px, ' + dy + 'px) rotate(' + (rot * .6) + 'deg)', opacity: 1, offset: .55 },
+        { transform: 'translate(' + dx + 'px, ' + (dy + 170) + 'px) rotate(' + rot + 'deg)', opacity: 0 }
+      ], { duration: 1000 + Math.random() * 700, easing: 'cubic-bezier(.2, .8, .3, 1)' });
+      anim.onfinish = (function (node) { return function () { node.remove(); }; })(el);
+      document.body.appendChild(el);
+    }
+  }
+
   var heart = document.getElementById('heart');
   heart.addEventListener('click', function () {
     var on = heart.classList.toggle('on');
     heart.setAttribute('aria-pressed', on);
+    if (on) {
+      var hr = heart.getBoundingClientRect();
+      confetti(hr.left + hr.width / 2, hr.top + hr.height / 2);
+    }
     document.getElementById('heartPath').setAttribute('d', on
       ? 'M12 21l-1.5-1.3C5.4 15.1 2 12 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.5-3.4 6.6-8.5 11.2L12 21z'
       : 'M12.1 20.6l-1.3-1.2C5.7 14.8 2.5 11.9 2.5 8.4 2.5 5.6 4.7 3.5 7.4 3.5c1.6 0 3.1.7 4.1 1.9h1c1-1.2 2.5-1.9 4.1-1.9 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3.2 6.4-8.3 11l-1.1 1.2zM7.4 5.5C5.8 5.5 4.5 6.8 4.5 8.4c0 2.6 2.7 5 7.5 9.4 4.8-4.4 7.5-6.8 7.5-9.4 0-1.6-1.3-2.9-2.9-2.9-1.2 0-2.4.7-2.9 1.9h-3.4C9.8 6.2 8.6 5.5 7.4 5.5z');
@@ -764,7 +864,22 @@
     }
   });
 
+  /* ---------- Entrada escalonada: define a ordem de cada item ---------- */
+  document.querySelectorAll('.stagger').forEach(function (list) {
+    Array.prototype.forEach.call(list.children, function (el, i) { el.style.setProperty('--i', i); });
+  });
+
   /* ---------- Contagem regressiva ---------- */
+  function countUp(el, to) {
+    if (reduceMotion || to <= 0) { el.textContent = to; return; }
+    var start = performance.now(), dur = 900;
+    (function step(now) {
+      var p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  }
+
   (function countdown() {
     var now = new Date();
     var target = new Date(now.getFullYear(), PARTY.month, PARTY.day, PARTY.hour, 0, 0);
@@ -790,11 +905,11 @@
     var hours = Math.floor((ms % 86400000) / 3600000);
     if (days >= 1) {
       label.textContent = 'Faltam';
-      num.textContent = days;
+      countUp(num, days);
       unit.textContent = days === 1 ? 'dia' : 'dias';
     } else {
       label.textContent = 'É hoje! Faltam';
-      num.textContent = Math.max(hours, 1);
+      countUp(num, Math.max(hours, 1));
       unit.textContent = hours <= 1 ? 'hora' : 'horas';
     }
   })();
